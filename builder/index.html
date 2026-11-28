@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio builder</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="builder.css">
+</head>
+<body>
+  <header class="b-top">
+    <div>
+      <strong>Portfolio builder</strong>
+      <span class="b-sub">Fill the form, check the preview, then download <code>profile.json</code> and upload it to your repo.</span>
+    </div>
+    <div class="b-actions">
+      <label class="b-btn">Open my profile.json<input type="file" id="load-file" accept=".json,application/json" hidden></label>
+      <button class="b-btn" id="reset" type="button">Start fresh</button>
+      <button class="b-btn" id="copy" type="button">Copy JSON</button>
+      <button class="b-btn b-primary" id="download" type="button">Download profile.json</button>
+    </div>
+  </header>
+
+  <main class="b-main">
+    <form id="form" class="b-form" autocomplete="off" novalidate></form>
+    <div class="b-preview-wrap">
+      <div class="b-status" id="status"></div>
+      <div class="b-preview"><div id="preview" class="pf"></div></div>
+    </div>
+  </main>
+
+  <script src="../assets/validate.js"></script>
+  <script src="../assets/app.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

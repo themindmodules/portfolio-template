@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#1c2227"/>
+  <g fill="none" stroke="#0b7a4b" stroke-width="4">
+    <rect x="250" y="110" width="140" height="140" rx="10"/>
+    <path d="M280 110V80M320 110V80M360 110V80M280 250v30M320 250v30M360 250v30M250 140h-30M250 180h-30M250 220h-30M390 140h30M390 180h30M390 220h30"/>
+  </g>
+  <text x="320" y="330" fill="#6f7b84" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">Replace with your project photo</text>
+</svg>
