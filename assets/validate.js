@@ -93,9 +93,23 @@
     if (p.theme !== undefined && p.theme !== null) {
       if (p.theme.accent && !/^#[0-9a-fA-F]{6}$/.test(p.theme.accent)) out.push('"theme.accent" must be a colour like #0b7a4b');
       if (p.theme.default && ["dark", "light"].indexOf(p.theme.default) === -1) out.push('"theme.default" must be "dark" or "light"');
+      if (p.theme.layout && LAYOUTS.map(function (l) { return l.id; }).indexOf(p.theme.layout) === -1) {
+        out.push('"theme.layout" must be one of: ' + LAYOUTS.map(function (l) { return l.id; }).join(", "));
+      }
     }
     return out;
   }
+
+  /* the page designs a profile can pick with theme.layout */
+  var LAYOUTS = [
+    { id: "classic", name: "Classic", about: "Round photo, cards for everything. Safe for any profile." },
+    { id: "sidebar", name: "Sidebar", about: "Your photo and links stay on the left while the work scrolls on the right." },
+    { id: "minimal", name: "Minimal", about: "No boxes, lots of white space, serif headings. Reads like a clean resume." },
+    { id: "terminal", name: "Terminal", about: "Monospace, command prompt headings. For firmware and Linux people." },
+    { id: "blueprint", name: "Blueprint", about: "Engineering drawing grid with a title block. For PCB and hardware people." },
+    { id: "bold", name: "Bold", about: "Big coloured header and large type. Stands out when shared on social media." }
+  ];
+  validateProfile.LAYOUTS = LAYOUTS;
 
   if (typeof module !== "undefined" && module.exports) module.exports = validateProfile;
   else root.validateProfile = validateProfile;

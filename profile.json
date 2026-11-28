@@ -51,6 +51,6 @@
   "certifications": [
     { "name": "Certificate name", "issuer": "Issuer", "year": "2026", "link": "" }
   ],
-  "theme": { "accent": "#0b7a4b", "default": "dark" },
+  "theme": { "accent": "#0b7a4b", "default": "dark", "layout": "classic" },
   "show_credit": true
 }

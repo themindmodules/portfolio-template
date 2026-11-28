@@ -24,6 +24,8 @@
     var links = p.links || {};
     var theme = p.theme || {};
     root.style.setProperty("--accent", /^#[0-9a-fA-F]{6}$/.test(theme.accent || "") ? theme.accent : "#0b7a4b");
+    var ids = ((window.validateProfile && window.validateProfile.LAYOUTS) || []).map(function (l) { return l.id; });
+    root.setAttribute("data-layout", ids.indexOf(theme.layout) !== -1 ? theme.layout : "classic");
 
     var h = [];
     var nav = [];
@@ -149,6 +151,9 @@
       var problems = window.validateProfile ? window.validateProfile(data) : [];
       if (problems.length) { showError(root, "profile.json needs a few fixes", problems); return; }
       document.title = data.name + " | " + data.headline;
+      /* ?layout=terminal lets anyone try another design without editing the file */
+      var m = /[?&]layout=([a-z]+)/.exec(location.search);
+      if (m) { data.theme = data.theme || {}; data.theme.layout = m[1]; }
       renderPortfolio(data, root);
     })
     .catch(function (e) { showError(root, "Could not load the profile", [String(e.message)]); });

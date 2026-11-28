@@ -56,7 +56,7 @@
     name: "", headline: "", location: "", photo: "", about: "", resume: "",
     links: { email: "", github: "", linkedin: "", instagram: "", youtube: "", website: "" },
     skills: [], projects: [], experience: [], education: [], certifications: [],
-    theme: { accent: "#0b7a4b", default: "dark" }, show_credit: true
+    theme: { accent: "#0b7a4b", default: "dark", layout: "classic" }, show_credit: true
   };
   var DRAFT_KEY = "pf-builder-draft";
 
@@ -115,6 +115,7 @@
 
   function renderForm() {
     form.innerHTML = "";
+    form.appendChild(designSection());
     SECTIONS.forEach(function (sec) {
       var box = document.createElement("div");
       box.className = "b-section";
@@ -153,6 +154,53 @@
       form.appendChild(box);
     });
     form.appendChild(lookSection());
+  }
+
+  /* the design picker sits at the top: people pick a look first, then fill details */
+  function designSection() {
+    state.theme = state.theme || {};
+    var layouts = window.validateProfile.LAYOUTS;
+    var current = state.theme.layout || "classic";
+    var box = document.createElement("div");
+    box.className = "b-section";
+    var h = document.createElement("h3");
+    h.textContent = "Choose a design";
+    var p = document.createElement("p");
+    p.className = "b-hint";
+    p.textContent = "Click one and the preview changes. You can switch any time, your details stay the same.";
+    box.appendChild(h);
+    box.appendChild(p);
+    var grid = document.createElement("div");
+    grid.className = "b-designs";
+    grid.setAttribute("role", "radiogroup");
+    layouts.forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "b-design" + (l.id === current ? " on" : "");
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", l.id === current ? "true" : "false");
+      var thumb = document.createElement("span");
+      thumb.className = "b-thumb t-" + l.id;
+      thumb.innerHTML = "<i></i><i></i><i></i>";
+      var name = document.createElement("strong");
+      name.textContent = l.name;
+      var about = document.createElement("small");
+      about.textContent = l.about;
+      b.appendChild(thumb);
+      b.appendChild(name);
+      b.appendChild(about);
+      b.addEventListener("click", function () { state.theme.layout = l.id; changed(true); });
+      grid.appendChild(b);
+    });
+    box.appendChild(grid);
+    var link = document.createElement("a");
+    link.className = "b-hint b-full";
+    link.href = "../?layout=" + current;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "See the sample profile full screen in this design";
+    box.appendChild(link);
+    return box;
   }
 
   function lookSection() {

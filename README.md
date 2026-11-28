@@ -10,7 +10,8 @@ live in one file, `profile.json`, and there's a form that makes that file for yo
    Name the repository exactly `<your-username>.github.io`, for example `riya-dev.github.io`.
    Keep it **Public**.
 2. **Fill the form.** Open the builder: `https://themindmodules.github.io/portfolio-template/builder/`.
-   Fill your details. The preview on the right updates as you type. Click **Download profile.json**.
+   Pick a design at the top, then fill your details. The preview on the right updates as you type.
+   Click **Download profile.json**.
 3. **Upload your files.** In your new repository:
    - Open `profile.json`, click the pencil icon, select everything, paste your new file (or use
      **Add file, Upload files** and upload the downloaded `profile.json`). Commit.
@@ -19,6 +20,21 @@ live in one file, `profile.json`, and there's a form that makes that file for yo
 4. **Turn on the site.** Go to **Settings, Pages**. Under "Build and deployment", choose
    **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
 5. Wait one or two minutes and open `https://<your-username>.github.io`. Share that link anywhere.
+
+## Designs
+
+Six designs, all from the same `profile.json`. Change `"layout"` inside `"theme"`, or pick one in the builder.
+
+| Layout | Looks like | Try it |
+|---|---|---|
+| `classic` | Round photo, cards for everything | [open](https://themindmodules.github.io/portfolio-template/?layout=classic) |
+| `sidebar` | Photo and links fixed on the left, work on the right | [open](https://themindmodules.github.io/portfolio-template/?layout=sidebar) |
+| `minimal` | No boxes, serif headings, reads like a resume | [open](https://themindmodules.github.io/portfolio-template/?layout=minimal) |
+| `terminal` | Monospace with command prompt headings | [open](https://themindmodules.github.io/portfolio-template/?layout=terminal) |
+| `blueprint` | Engineering drawing grid with a title block | [open](https://themindmodules.github.io/portfolio-template/?layout=blueprint) |
+| `bold` | Big coloured header and large type | [open](https://themindmodules.github.io/portfolio-template/?layout=bold) |
+
+The accent colour and the dark or light default work with every design.
 
 ## Updating later
 
