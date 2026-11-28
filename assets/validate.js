@@ -40,7 +40,7 @@
 
     need(p, "name", "profile", out);
     need(p, "headline", "profile", out);
-    ["location", "about"].forEach(function (k) {
+    ["location", "about", "tagline"].forEach(function (k) {
       if (p[k] !== undefined && !isStr(p[k])) out.push('"' + k + '" must be text');
     });
     checkFile(p.photo, '"photo"', out);
@@ -102,12 +102,16 @@
 
   /* the page designs a profile can pick with theme.layout */
   var LAYOUTS = [
-    { id: "classic", name: "Classic", about: "Round photo, cards for everything. Safe for any profile." },
-    { id: "sidebar", name: "Sidebar", about: "Your photo and links stay on the left while the work scrolls on the right." },
-    { id: "minimal", name: "Minimal", about: "No boxes, lots of white space, serif headings. Reads like a clean resume." },
-    { id: "terminal", name: "Terminal", about: "Monospace, command prompt headings. For firmware and Linux people." },
-    { id: "blueprint", name: "Blueprint", about: "Engineering drawing grid with a title block. For PCB and hardware people." },
-    { id: "bold", name: "Bold", about: "Big coloured header and large type. Stands out when shared on social media." }
+    { id: "workbench", name: "Workbench", accent: "#c4572f", about: "Warm dark page, moving PCB traces, big serif lines and your best board up top." },
+    { id: "paper", name: "Paper", accent: "#3f5a46", about: "Magazine style. Huge name, numbered sections and projects, calm colours." },
+    { id: "scope", name: "Scope", accent: "#f5c518", about: "Oscilloscope screen with a live waveform and glowing cards." },
+    { id: "glass", name: "Glass", accent: "#7c5cff", about: "Soft colour glow behind frosted glass cards. Modern and clean." },
+    { id: "classic", name: "Classic", accent: "#0b7a4b", about: "Round photo, cards for everything. Safe for any profile." },
+    { id: "sidebar", name: "Sidebar", accent: "#2563eb", about: "Your photo and links stay on the left while the work scrolls on the right." },
+    { id: "minimal", name: "Minimal", accent: "#0b7a4b", about: "No boxes, lots of white space, serif headings. Reads like a clean resume." },
+    { id: "terminal", name: "Terminal", accent: "#2ea043", about: "Monospace, command prompt headings. For firmware and Linux people." },
+    { id: "blueprint", name: "Blueprint", accent: "#4cc2ff", about: "Engineering drawing grid with a title block. For PCB and hardware people." },
+    { id: "bold", name: "Bold", accent: "#6d28d9", about: "Big coloured header and large type. Stands out when shared on social media." }
   ];
   validateProfile.LAYOUTS = LAYOUTS;
 

@@ -23,10 +23,14 @@ live in one file, `profile.json`, and there's a form that makes that file for yo
 
 ## Designs
 
-Six designs, all from the same `profile.json`. Change `"layout"` inside `"theme"`, or pick one in the builder.
+Ten designs, all from the same `profile.json`. Change `"layout"` inside `"theme"`, or pick one in the builder.
 
 | Layout | Looks like | Try it |
 |---|---|---|
+| `workbench` | Warm dark page, moving PCB traces, big serif lines, your best board up top | [open](https://themindmodules.github.io/portfolio-template/?layout=workbench) |
+| `paper` | Magazine page with a huge name and numbered projects | [open](https://themindmodules.github.io/portfolio-template/?layout=paper) |
+| `scope` | Oscilloscope grid with a live waveform and glowing cards | [open](https://themindmodules.github.io/portfolio-template/?layout=scope) |
+| `glass` | Colour glow behind frosted glass cards | [open](https://themindmodules.github.io/portfolio-template/?layout=glass) |
 | `classic` | Round photo, cards for everything | [open](https://themindmodules.github.io/portfolio-template/?layout=classic) |
 | `sidebar` | Photo and links fixed on the left, work on the right | [open](https://themindmodules.github.io/portfolio-template/?layout=sidebar) |
 | `minimal` | No boxes, serif headings, reads like a resume | [open](https://themindmodules.github.io/portfolio-template/?layout=minimal) |
@@ -35,6 +39,10 @@ Six designs, all from the same `profile.json`. Change `"layout"` inside `"theme"
 | `bold` | Big coloured header and large type | [open](https://themindmodules.github.io/portfolio-template/?layout=bold) |
 
 The accent colour and the dark or light default work with every design.
+
+Workbench, Paper and Glass also show the optional `"tagline"`, one big line at the top. Put the words you
+want highlighted between stars: `"I turn rough ideas into *boards that work.*"`. Workbench puts the photo
+of your first project next to it, so make that your best one.
 
 ## Updating later
 

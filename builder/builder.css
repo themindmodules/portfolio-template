@@ -70,6 +70,23 @@ code { background: #8881; padding: 1px 5px; border-radius: 4px; }
 .t-bold i:nth-child(1) { left: 6px; top: 6px; width: auto; right: 6px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #0b7a4b, #06422a); }
 .t-bold i:nth-child(2) { left: 12px; top: 13px; width: 45%; height: 7px; background: #fff; z-index: 1; }
 .t-bold i:nth-child(3) { top: 40px; border-radius: 6px; }
+.t-workbench { background: radial-gradient(60px 40px at 10% 0%, #3f5a4655, transparent), #14110e; }
+.t-workbench::before { content: ""; position: absolute; left: 0; right: 0; top: 30px; height: 1px; background: #8fae9440; }
+.t-workbench i:nth-child(1) { left: 8px; top: 10px; width: 46%; height: 7px; border-radius: 2px; background: #f1e9da; }
+.t-workbench i:nth-child(2) { left: 8px; top: 21px; width: 34%; height: 6px; background: #c4572f; }
+.t-workbench i:nth-child(3) { left: auto; right: 8px; top: 8px; bottom: 8px; width: 38%; border: 1px solid #322b24; background: linear-gradient(160deg, #2b2f37, #121418); border-radius: 6px; }
+.t-paper { background: #f4efe6; }
+.t-paper i:nth-child(1) { left: 8px; top: 8px; width: 12px; height: 3px; border-radius: 0; background: #3f5a46; }
+.t-paper i:nth-child(2) { left: 8px; top: 15px; width: 70%; height: 12px; border-radius: 1px; background: #1d1a16; }
+.t-paper i:nth-child(3) { top: 36px; border: 0; border-top: 2px solid #1d1a16; border-radius: 0; background: repeating-linear-gradient(#0000 0 6px, #d9cfbe 6px 7px); }
+.t-scope { background-color: #06090b; background-image: linear-gradient(#f5c51818 1px, transparent 1px), linear-gradient(90deg, #f5c51818 1px, transparent 1px); background-size: 10px 10px; }
+.t-scope i:nth-child(1) { box-shadow: 0 0 8px #f5c518; background: none; border: 2px solid #f5c518; }
+.t-scope i:nth-child(2) { background: #e2f1ec; }
+.t-scope i:nth-child(3) { border: 0; height: 2px; top: 46px; bottom: auto; background: #f5c518; box-shadow: 0 0 6px #f5c518; border-radius: 2px; transform: skewY(-8deg); }
+.t-glass { background: radial-gradient(50px 40px at 15% 20%, #7c5cff99, transparent), radial-gradient(50px 40px at 90% 30%, #ff4d8d66, transparent), #0b0b14; }
+.t-glass i:nth-child(1) { left: 50%; margin-left: -9px; background: linear-gradient(135deg, #7c5cff, #ff4d8d); }
+.t-glass i:nth-child(2) { left: 25%; width: 50%; top: 30px; height: 5px; }
+.t-glass i:nth-child(3) { top: 40px; border: 1px solid #ffffff22; background: #ffffff12; border-radius: 6px; }
 
 .b-preview-wrap { position: sticky; top: 104px; }
 .b-status { font-size: 13px; padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; }

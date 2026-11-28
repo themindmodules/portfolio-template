@@ -6,6 +6,7 @@
     { title: "Basics", hint: "Required fields have a red star.", fields: [
       { k: "name", label: "Full name", req: true },
       { k: "headline", label: "Headline", req: true, hint: "One line, for example: Embedded systems student | STM32 and PCB design" },
+      { k: "tagline", label: "Big line for the top (optional)", hint: "Shown large in Workbench, Paper and Glass. Put words to highlight between stars: I turn rough ideas into *boards that work*." },
       { k: "location", label: "City, country" },
       { k: "photo", label: "Photo file", hint: "Upload your photo to the images folder of your repo, then write its path, for example images/me.jpg" },
       { k: "about", label: "About you", type: "textarea", hint: "Three to five honest sentences. What you build and what you want to work on." },
@@ -53,10 +54,10 @@
   ];
 
   var BLANK = {
-    name: "", headline: "", location: "", photo: "", about: "", resume: "",
+    name: "", headline: "", tagline: "", location: "", photo: "", about: "", resume: "",
     links: { email: "", github: "", linkedin: "", instagram: "", youtube: "", website: "" },
     skills: [], projects: [], experience: [], education: [], certifications: [],
-    theme: { accent: "#0b7a4b", default: "dark", layout: "classic" }, show_credit: true
+    theme: { accent: "#c4572f", default: "dark", layout: "workbench" }, show_credit: true
   };
   var DRAFT_KEY = "pf-builder-draft";
 
@@ -167,7 +168,7 @@
     h.textContent = "Choose a design";
     var p = document.createElement("p");
     p.className = "b-hint";
-    p.textContent = "Click one and the preview changes. You can switch any time, your details stay the same.";
+    p.textContent = "Click one and the preview changes. Each design sets its own colour, you can change it in Look at the bottom. Your details stay the same.";
     box.appendChild(h);
     box.appendChild(p);
     var grid = document.createElement("div");
@@ -189,7 +190,12 @@
       b.appendChild(thumb);
       b.appendChild(name);
       b.appendChild(about);
-      b.addEventListener("click", function () { state.theme.layout = l.id; changed(true); });
+      b.addEventListener("click", function () {
+        /* each design brings its own colour; the Look section below can still change it */
+        state.theme.layout = l.id;
+        if (l.accent) state.theme.accent = l.accent;
+        changed(true);
+      });
       grid.appendChild(b);
     });
     box.appendChild(grid);
@@ -302,7 +308,7 @@
       problems.forEach(function (p) { var li = document.createElement("li"); li.textContent = p; ul.appendChild(li); });
       statusEl.appendChild(ul);
     } else statusEl.textContent = "Looks good. Download profile.json and upload it to your repo.";
-    if (data.name || data.headline) window.renderPortfolio(forPreview(data), preview);
+    if (data.name || data.headline) window.renderPortfolio(forPreview(data), preview, { motion: false });
     else preview.innerHTML = '<div class="wrap" style="padding:40px 20px;color:#9aa5ae">Start with your name and headline. The preview shows up here.</div>';
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) { /* storage blocked, the form still works */ }
   }

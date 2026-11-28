@@ -1,6 +1,7 @@
 {
   "name": "Aditya Kumar",
   "headline": "Embedded systems student | STM32 and PCB design",
+  "tagline": "I like turning datasheets into *working hardware.*",
   "location": "Pune, India",
   "photo": "",
   "about": "This is sample data. Replace every field with your own details using the form builder.\n\nI'm a third year electronics student who likes building things that run on real hardware. I work mostly with STM32 and ESP32, and I design my own PCBs in KiCad.",
@@ -13,16 +14,43 @@
     "website": ""
   },
   "skills": [
-    { "group": "Embedded", "items": ["STM32 (HAL and registers)", "ESP32", "Embedded C", "FreeRTOS"] },
-    { "group": "Hardware", "items": ["KiCad", "PCB layout", "Soldering", "Oscilloscope"] },
-    { "group": "Tools", "items": ["Git", "Python", "STM32CubeIDE"] }
+    {
+      "group": "Embedded",
+      "items": [
+        "STM32 (HAL and registers)",
+        "ESP32",
+        "Embedded C",
+        "FreeRTOS"
+      ]
+    },
+    {
+      "group": "Hardware",
+      "items": [
+        "KiCad",
+        "PCB layout",
+        "Soldering",
+        "Oscilloscope"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Git",
+        "Python",
+        "STM32CubeIDE"
+      ]
+    }
   ],
   "projects": [
     {
       "title": "4S LiFePO4 battery management board",
       "description": "Cell balancer and load protection for a 12.8 V pack. Designed the schematic and two layer PCB in KiCad.",
       "image": "images/project-placeholder.svg",
-      "tags": ["KiCad", "Power", "PCB"],
+      "tags": [
+        "KiCad",
+        "Power",
+        "PCB"
+      ],
       "role": "Solo project",
       "link": "https://github.com/your-username/your-project",
       "demo": ""
@@ -31,7 +59,11 @@
       "title": "STM32 I2C sensor logger",
       "description": "Scans the I2C bus and logs a temperature sensor as CSV over UART once per second.",
       "image": "images/project-placeholder.svg",
-      "tags": ["STM32", "I2C", "C"],
+      "tags": [
+        "STM32",
+        "I2C",
+        "C"
+      ],
       "role": "Solo project",
       "link": "https://github.com/your-username/your-project",
       "demo": ""
@@ -42,15 +74,32 @@
       "title": "Embedded intern",
       "org": "Company name",
       "period": "Jun 2026 - Aug 2026",
-      "points": ["What you built or improved", "A number if you have one, for example tested 40 boards"]
+      "points": [
+        "What you built or improved",
+        "A number if you have one, for example tested 40 boards"
+      ]
     }
   ],
   "education": [
-    { "degree": "B.Tech, Electronics and Telecommunication", "school": "Your college", "period": "2023 - 2027", "detail": "" }
+    {
+      "degree": "B.Tech, Electronics and Telecommunication",
+      "school": "Your college",
+      "period": "2023 - 2027",
+      "detail": ""
+    }
   ],
   "certifications": [
-    { "name": "Certificate name", "issuer": "Issuer", "year": "2026", "link": "" }
+    {
+      "name": "Certificate name",
+      "issuer": "Issuer",
+      "year": "2026",
+      "link": ""
+    }
   ],
-  "theme": { "accent": "#0b7a4b", "default": "dark", "layout": "classic" },
+  "theme": {
+    "accent": "#c4572f",
+    "default": "dark",
+    "layout": "workbench"
+  },
   "show_credit": true
 }
